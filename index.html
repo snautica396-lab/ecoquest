@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECOQUEST – MISI SELAMATKAN BUMI 🌍</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #2ecc71;
+  --green-dark: #27ae60;
+  --blue: #3498db;
+  --blue-dark: #2980b9;
+  --white: #ffffff;
+  --yellow: #f1c40f;
+  --brown: #8B4513;
+  --orange: #e67e22;
+  --bg: linear-gradient(135deg, #1a3a2a 0%, #0d4f6b 40%, #1a5f3a 100%);
+  --card: rgba(255,255,255,0.12);
+  --shadow: 0 10px 40px rgba(0,0,0,0.35);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: var(--bg);
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+.bg-anim {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.cloud {
+  position: absolute;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50px;
+  animation: floatCloud linear infinite;
+}
+.cloud::before, .cloud::after {
+  content:''; position:absolute; background:inherit; border-radius:50%;
+}
+.leaf {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.4;
+  animation: fall linear infinite;
+}
+@keyframes floatCloud {
+  from { transform: translateX(-20vw); }
+  to { transform: translateX(120vw); }
+}
+@keyframes fall {
+  0% { transform: translateY(-10vh) rotate(0deg); opacity:0.5; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity:0.2; }
+}
+.container {
+  position: relative; z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+.screen { display: none; animation: fadeIn 0.45s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(12px); }
+  to { opacity:1; transform: translateY(0); }
+}
+.hud {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  justify-content: space-between; align-items: center;
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hud-item { display:flex; align-items:center; gap:8px; font-weight:600; font-size:0.95rem; }
+.progress-wrap {
+  flex: 1; min-width: 140px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 20px;
+  height: 14px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--yellow));
+  border-radius: 20px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.card {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff, var(--yellow), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  text-shadow: 0 0 30px rgba(46,204,113,0.3);
+}
+.slogan {
+  font-size: 1.05rem;
+  opacity: 0.95;
+  margin: 12px 0 24px;
+  font-weight: 500;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 50px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  color: #fff;
+}
+.btn:hover { transform: translateY(-3px) scale(1.03); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+}
+.btn-secondary {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.6);
+}
+.btn-group { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px; }
+.earth-wrap {
+  width: 140px; height: 140px;
+  margin: 0 auto 20px;
+  position: relative;
+  animation: bounce 3s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.earth {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #5dade2, #1a5276 40%, #145a32 70%, #0b3d1e);
+  box-shadow: inset -15px -10px 30px rgba(0,0,0,0.4), 0 0 40px rgba(46,204,113,0.4);
+  position: relative;
+  overflow: hidden;
+  animation: spin 20s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.earth::before {
+  content: '😊';
+  position: absolute;
+  font-size: 48px;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: spin 20s linear infinite reverse;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+.info-pills {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  margin: 16px 0;
+}
+.pill {
+  background: rgba(255,255,255,0.15);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.avatar-grid {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  margin: 16px 0;
+}
+.avatar-opt {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  font-size: 28px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.15);
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.avatar-opt.selected, .avatar-opt:hover {
+  border-color: var(--yellow);
+  transform: scale(1.1);
+  background: rgba(241,196,15,0.25);
+}
+input[type="text"] {
+  width: 100%; max-width: 280px;
+  padding: 12px 18px;
+  border-radius: 50px;
+  border: 2px solid rgba(255,255,255,0.3);
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+}
+input[type="text"]:focus { border-color: var(--green); }
+input::placeholder { color: rgba(255,255,255,0.5); }
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.level-card {
+  background: rgba(0,0,0,0.25);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 18px;
+  padding: 18px 12px;
+  cursor: pointer;
+  transition: 0.25s;
+  text-align: center;
+}
+.level-card:hover:not(.locked) {
+  border-color: var(--green);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(46,204,113,0.3);
+}
+.level-card.locked { opacity: 0.45; cursor: not-allowed; }
+.level-card.done { border-color: var(--yellow); }
+.level-card .icon { font-size: 2.2rem; margin-bottom: 6px; }
+.level-card h3 { font-size: 0.95rem; margin-bottom: 4px; }
+.level-card p { font-size: 0.75rem; opacity: 0.8; }
+.bins {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  margin: 20px 0;
+}
+.bin {
+  width: 110px; min-height: 130px;
+  border-radius: 16px 16px 8px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: 10px;
+  border: 3px dashed rgba(255,255,255,0.5);
+  transition: 0.2s;
+  position: relative;
+}
+.bin.over { transform: scale(1.08); border-style: solid; box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+.bin-blue { background: rgba(52,152,219,0.35); }
+.bin-brown { background: rgba(139,69,19,0.4); }
+.bin-orange { background: rgba(230,126,34,0.4); }
+.bin-green { background: rgba(46,204,113,0.35); }
+.bin-label { font-size: 0.75rem; font-weight: 700; margin-top: 6px; text-align: center; }
+.trash-area {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  min-height: 90px;
+  margin: 16px 0;
+  padding: 12px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 16px;
+}
+.trash {
+  width: 70px; height: 70px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  cursor: grab;
+  user-select: none;
+  transition: 0.2s;
+  touch-action: none;
+}
+.trash:active { cursor: grabbing; }
+.trash.dragging { opacity: 0.6; transform: scale(1.15); }
+.quiz-q {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 16px 0;
+  line-height: 1.45;
+}
+.options {
+  display: flex; flex-direction: column; gap: 10px;
+  max-width: 520px; margin: 0 auto;
+}
+.opt-btn {
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.98rem;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: rgba(52,152,219,0.25);
+}
+.opt-btn.correct {
+  border-color: var(--green);
+  background: rgba(46,204,113,0.35);
+}
+.opt-btn.wrong {
+  border-color: #e74c3c;
+  background: rgba(231,76,60,0.3);
+}
+.opt-btn:disabled { cursor: default; }
+.fact-box {
+  margin-top: 16px;
+  padding: 14px;
+  background: rgba(241,196,15,0.15);
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 12px 12px 0;
+  text-align: left;
+  font-size: 0.9rem;
+  display: none;
+}
+.fact-box.show { display: block; animation: fadeIn 0.3s; }
+.river {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: linear-gradient(180deg, #5dade2 0%, #1a5276 60%, #0e3a4a 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 16px 0;
+  border: 3px solid rgba(255,255,255,0.2);
+}
+.river::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.06) 40px,
+    rgba(255,255,255,0.06) 80px
+  );
+  animation: waterFlow 8s linear infinite;
+}
+@keyframes waterFlow {
+  from { transform: translateX(0); }
+  to { transform: translateX(80px); }
+}
+.river-item {
+  position: absolute;
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.15s;
+  z-index: 2;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  user-select: none;
+}
+.river-item:hover { transform: scale(1.25); }
+.river-item.collected {
+  animation: collectPop 0.4s forwards;
+  pointer-events: none;
+}
+@keyframes collectPop {
+  to { opacity:0; transform: scale(0) translateY(-40px); }
+}
+.timer-big {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--yellow);
+}
+#confetti-canvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+.badges {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  margin: 16px 0;
+}
+.badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  opacity: 0.4;
+  transition: 0.3s;
+}
+.badge.earned {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(241,196,15,0.3), rgba(46,204,113,0.3));
+  border-color: var(--yellow);
+  box-shadow: 0 0 15px rgba(241,196,15,0.35);
+}
+.lb-list {
+  list-style: none;
+  max-width: 400px;
+  margin: 16px auto;
+  text-align: left;
+}
+.lb-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  font-weight: 600;
+}
+.lb-list li:nth-child(1) { border: 2px solid var(--yellow); }
+.lb-list .rank { color: var(--yellow); min-width: 28px; }
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: linear-gradient(160deg, #1a4a3a, #0d3a5c);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 24px;
+  padding: 28px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+.modal h2 { margin-bottom: 14px; color: var(--yellow); }
+.modal ul { text-align: left; padding-left: 20px; line-height: 1.7; margin-bottom: 16px; }
+.modal li { margin-bottom: 6px; }
+.fact-ticker {
+  background: rgba(0,0,0,0.3);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  margin-top: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.victory-title {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  color: var(--yellow);
+  margin-bottom: 12px;
+}
+.motivation {
+  font-style: italic;
+  opacity: 0.95;
+  margin: 18px 0;
+  line-height: 1.5;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 600px) {
+  .container { padding: 12px; }
+  .card { padding: 18px 14px; }
+  .bin { width: 80px; min-height: 100px; }
+  .trash { width: 58px; height: 58px; font-size: 1.6rem; }
+  .river { height: 220px; }
+  .hud { font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+<div class="bg-anim" id="bgAnim"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+  <!-- HOME -->
+  <div id="screen-home" class="screen active">
+    <div class="card">
+      <div class="earth-wrap"><div class="earth"></div></div>
+      <h1>ECOQUEST</h1>
+      <p style="font-size:1.2rem;font-weight:700;margin-bottom:4px;">MISI SELAMATKAN BUMI 🌍</p>
+      <p class="slogan">"Satu Tindakan Kecil, Seribu Harapan untuk Bumi"</p>
+      <div class="info-pills">
+        <span class="pill">5 Misi</span>
+        <span class="pill">5 Tahap</span>
+        <span class="pill">Game-Based Learning</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="showScreen('setup')">▶ MULA BERMAIN</button>
+        <button class="btn btn-secondary" onclick="openHowTo()">📖 CARA BERMAIN</button>
+        <button class="btn btn-outline" onclick="showLeaderboard()">🏆 LEADERBOARD</button>
+      </div>
+      <div class="fact-ticker" id="homeFact"></div>
+    </div>
+  </div>
+
+  <!-- SETUP -->
+  <div id="screen-setup" class="screen">
+    <div class="card">
+      <h2 style="margin-bottom:12px;">👤 Cipta Profil Wira</h2>
+      <p style="opacity:0.9;margin-bottom:12px;">Masukkan nama & pilih avatar</p>
+      <input type="text" id="playerName" placeholder="Nama anda..." maxlength="16">
+      <div class="avatar-grid" id="avatarGrid"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="startGame()">Mula Pengembaraan!</button>
+        <button class="btn btn-outline" onclick="showScreen('home')">← Kembali</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL SELECT -->
+  <div id="screen-levels" class="screen">
+    <div class="hud" id="hudLevels"></div>
+    <div class="card">
+      <h2>Pilih Misi 🗺️</h2>
+      <p style="opacity:0.85;margin-bottom:8px;">Selesaikan misi mengikut urutan</p>
+      <div class="level-grid" id="levelGrid"></div>
+      <div class="btn-group" style="margin-top:20px;">
+        <button class="btn btn-outline" onclick="showScreen('home')">🏠 Laman Utama</button>
+        <button class="btn btn-secondary" onclick="showLeaderboard()">🏆 Leaderboard</button>
+      </div>
+      <div class="badges" id="badgeDisplay"></div>
+    </div>
+  </div>
+
+  <!-- LEVEL 1 -->
+  <div id="screen-l1" class="screen">
+    <div class="hud" id="hudL1"></div>
+    <div class="card">
+      <h2>♻️ LEVEL 1 – HERO KITAR SEMULA</h2>
+      <p>Seret sampah ke tong yang betul!</p>
+      <p style="margin:8px 0;font-weight:600;">Markah Level: <span id="l1Score">0</span> | Baki: <span id="l1Left">0</span></p>
+      <div class="bins" id="bins"></div>
+      <div class="trash-area" id="trashArea"></div>
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="quitLevel()">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 2 -->
+  <div id="screen-l2" class="screen">
+    <div class="hud" id="hudL2"></div>
+    <div class="card">
+      <h2>🌳 LEVEL 2 – SELAMATKAN HUTAN</h2>
+      <p id="l2Progress">Soalan 1 / 5</p>
+      <div class="quiz-q" id="l2Question"></div>
+      <div class="options" id="l2Options"></div>
+      <div class="fact-box" id="l2Fact"></div>
+      <p style="margin-top:12px;font-weight:600;">Markah: <span id="l2Score">0</span></p>
+      <div class="btn-group" id="l2NextWrap" style="display:none;">
+        <button class="btn btn-primary" id="l2NextBtn" onclick="l2Next()">Seterusnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 3 -->
+  <div id="screen-l3" class="screen">
+    <div class="hud" id="hudL3"></div>
+    <div class="card">
+      <h2>🌊 LEVEL 3 – PEMBURU PENCEMARAN</h2>
+      <p>Klik sampah untuk membersihkan sungai!</p>
+      <div style="display:flex;justify-content:center;gap:24px;margin:12px 0;flex-wrap:wrap;">
+        <span class="timer-big">⏱ <span id="l3Timer">30</span>s</span>
+        <span style="font-size:1.3rem;font-weight:700;">⭐ <span id="l3Score">0</span></span>
+        <span style="font-size:1.1rem;">Dikutip: <span id="l3Collected">0</span></span>
+      </div>
+      <div class="river" id="river"></div>
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="quitLevel()">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 4 -->
+  <div id="screen-l4" class="screen">
+    <div class="hud" id="hudL4"></div>
+    <div class="card">
+      <h2>⚡ LEVEL 4 – CABARAN ECO WARRIOR</h2>
+      <p>Kuiz pantas! Masa: <span class="timer-big" id="l4Timer">60</span>s</p>
+      <p id="l4Progress">Soalan 1 / 10</p>
+      <div class="quiz-q" id="l4Question"></div>
+      <div class="options" id="l4Options"></div>
+      <div class="fact-box" id="l4Fact"></div>
+      <p style="margin-top:12px;font-weight:600;">Markah: <span id="l4Score">0</span></p>
+      <div class="btn-group" id="l4NextWrap" style="display:none;">
+        <button class="btn btn-primary" id="l4NextBtn" onclick="l4Next()">Seterusnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL 5 -->
+  <div id="screen-l5" class="screen">
+    <div class="hud" id="hudL5"></div>
+    <div class="card">
+      <h2>🌏 LEVEL 5 – MISI SELAMATKAN BUMI</h2>
+      <p>Cabaran akhir! Minimal 70% untuk menang.</p>
+      <p id="l5Progress">Soalan 1 / 10</p>
+      <div class="quiz-q" id="l5Question"></div>
+      <div class="options" id="l5Options"></div>
+      <div class="fact-box" id="l5Fact"></div>
+      <p style="margin-top:12px;font-weight:600;">Markah: <span id="l5Score">0</span> / <span id="l5Max">100</span></p>
+      <div class="btn-group" id="l5NextWrap" style="display:none;">
+        <button class="btn btn-primary" id="l5NextBtn" onclick="l5Next()">Seterusnya →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY -->
+  <div id="screen-victory" class="screen">
+    <div class="card">
+      <div class="earth-wrap"><div class="earth"></div></div>
+      <h1 class="victory-title">TAHNIAH, ANDA ADALAH WIRA BUMI! 🏆</h1>
+      <p style="font-size:1.2rem;margin:12px 0;">Jumlah XP: <strong id="vicXP">0</strong></p>
+      <div class="badges" id="vicBadges"></div>
+      <p class="motivation">"Bumi tidak memerlukan seorang wira yang sempurna. Bumi memerlukan jutaan manusia yang sanggup mengambil tindakan."</p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="restartGame()">🔄 Main Semula</button>
+        <button class="btn btn-secondary" onclick="showLeaderboard()">🏆 Leaderboard</button>
+        <button class="btn btn-outline" onclick="showScreen('home')">🏠 Laman Utama</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL COMPLETE -->
+  <div id="screen-complete" class="screen">
+    <div class="card">
+      <h2 id="completeTitle">Misi Selesai! 🎉</h2>
+      <p style="font-size:1.3rem;margin:16px 0;">Markah: <strong id="completeScore">0</strong> XP</p>
+      <p id="completeMsg"></p>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="showScreen('levels')">Teruskan →</button>
+        <button class="btn btn-outline" onclick="showScreen('home')">Laman Utama</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- How to play modal -->
+<div class="modal-overlay" id="howModal">
+  <div class="modal">
+    <h2>📖 Cara Bermain</h2>
+    <ul>
+      <li><strong>Level 1:</strong> Seret sampah ke tong berwarna yang betul (Biru=Kertas, Coklat=Kaca, Jingga=Plastik, Hijau=Organik). +10 XP setiap betul.</li>
+      <li><strong>Level 2:</strong> Jawab 5 soalan tentang hutan. +20 XP setiap betul. Fakta menarik dipaparkan selepas jawapan.</li>
+      <li><strong>Level 3:</strong> Klik sampah di sungai dalam masa terhad. Lebih banyak = lebih tinggi markah.</li>
+      <li><strong>Level 4:</strong> Kuiz pantas 10 soalan dengan timer. Topik: iklim, tenaga, pencemaran, air.</li>
+      <li><strong>Level 5:</strong> Cabaran akhir 10 soalan campuran. Minimum 70% untuk menang.</li>
+    </ul>
+    <p>Kumpul XP, buka badge, dan jadi Wira Bumi! Progress disimpan secara automatik.</p>
+    <button class="btn btn-primary" onclick="closeHowTo()">Faham!</button>
+  </div>
+</div>
+
+<!-- Leaderboard modal -->
+<div class="modal-overlay" id="lbModal">
+  <div class="modal">
+    <h2>🏆 Leaderboard</h2>
+    <ul class="lb-list" id="lbList"></ul>
+    <button class="btn btn-outline" onclick="closeLB()">Tutup</button>
+  </div>
+</div>
+
+<script>
+/* ========== STATE ========== */
+const STATE = {
+  name: '',
+  avatar: '🌱',
+  xp: 0,
+  levelScores: [0,0,0,0,0],
+  unlocked: 1,
+  badges: [],
+  currentLevel: 0
+};
+
+const AVATARS = ['🌱','🌍','🌳','♻️','🌊','⚡','🦋','🍃','🌺','🦊'];
+const BADGE_DEFS = [
+  { id:'beginner', name:'Eco Beginner', icon:'🌱', need:1 },
+  { id:'recycle', name:'Recycling Hero', icon:'♻️', need:1 },
+  { id:'forest', name:'Forest Guardian', icon:'🌳', need:2 },
+  { id:'ocean', name:'Ocean Protector', icon:'🌊', need:3 },
+  { id:'champion', name:'Earth Champion', icon:'🏆', need:5 }
+];
+
+const FACTS = [
+  "Hutan hujan menghasilkan kira-kira 20% oksigen dunia.",
+  "Satu tan kertas kitar semula menyelamatkan 17 pokok.",
+  "Plastik mengambil 400–1000 tahun untuk terurai.",
+  "Lautan menyerap kira-kira 30% CO₂ yang dihasilkan manusia.",
+  "Pokok dewasa boleh menyerap 22 kg CO₂ setahun.",
+  "Kurang daripada 10% plastik dunia dikitar semula.",
+  "Hutan tropika hilang pada kadar padang bola setiap saat.",
+  "Menjimatkan air = menjimatkan tenaga untuk rawatan air.",
+  "Tenaga solar dan angin adalah antara sumber paling bersih.",
+  "Setiap orang boleh mengurangkan jejak karbon dengan tindakan kecil harian."
+];
+
+const TRASH_ITEMS = [
+  { emoji:'📄', type:'paper', label:'Kertas' },
+  { emoji:'📰', type:'paper', label:'Surat khabar' },
+  { emoji:'📦', type:'paper', label:'Kotak' },
+  { emoji:'🍾', type:'glass', label:'Botol kaca' },
+  { emoji:'🫙', type:'glass', label:'Balang' },
+  { emoji:'🥤', type:'plastic', label:'Cawan plastik' },
+  { emoji:'🧴', type:'plastic', label:'Botol plastik' },
+  { emoji:'🛍️', type:'plastic', label:'Beg plastik' },
+  { emoji:'🍌', type:'organic', label:'Kulit pisang' },
+  { emoji:'🍎', type:'organic', label:'Sisa buah' },
+  { emoji:'🍂', type:'organic', label:'Daun' },
+  { emoji:'📄', type:'paper', label:'Kertas' },
+  { emoji:'🥛', type:'plastic', label:'Bekas' },
+  { emoji:'🍾', type:'glass', label:'Botol' },
+  { emoji:'🥕', type:'organic', label:'Sisa sayur' }
+];
+
+const BINS = [
+  { type:'paper', color:'bin-blue', label:'Kertas', emoji:'📘' },
+  { type:'glass', color:'bin-brown', label:'Kaca', emoji:'🟤' },
+  { type:'plastic', color:'bin-orange', label:'Plastik', emoji:'🟠' },
+  { type:'organic', color:'bin-green', label:'Organik', emoji:'🟢' }
+];
+
+const L2_Q = [
+  { q:'Apakah fungsi utama hutan terhadap udara?', opts:['Menghasilkan oksigen','Menghasilkan asap','Menghasilkan plastik','Menghasilkan minyak'], a:0, fact:'Hutan bertindak sebagai "paru-paru bumi" dengan menghasilkan oksigen melalui fotosintesis.' },
+  { q:'Penebangan hutan secara berlebihan boleh menyebabkan...', opts:['Banjir & hakisan tanah','Lebih banyak hujan baik','Udara lebih bersih','Haiwan lebih senang'], a:0, fact:'Tanpa akar pokok, tanah mudah terhakis dan banjir menjadi lebih kerap.' },
+  { q:'Apakah cara terbaik memelihara hutan?', opts:['Tebang semua pokok','Tanam semula & lindung kawasan','Bakar hutan','Bina kilang di hutan'], a:1, fact:'Program penanaman semula dan kawasan dilindungi membantu memulihkan ekosistem.' },
+  { q:'Haiwan yang hilang habitat kerana penebangan hutan dipanggil...', opts:['Haiwan terancam','Haiwan peliharaan','Haiwan laut','Haiwan bandar'], a:0, fact:'Kehilangan habitat adalah punca utama spesies terancam di dunia.' },
+  { q:'Pokok membantu menyejukkan bumi dengan...', opts:['Menyerap CO₂','Menghasilkan haba','Membakar minyak','Membuang air'], a:0, fact:'Pokok menyerap karbon dioksida dan menyimpan karbon dalam kayu serta tanah.' }
+];
+
+const L4_Q = [
+  { q:'Apakah punca utama pemanasan global?', opts:['Gas rumah hijau','Angin kencang','Hujan lebat','Gempa bumi'], a:0 },
+  { q:'Contoh tenaga boleh diperbaharui ialah...', opts:['Arang batu','Solar & angin','Minyak petroleum','Gas asli'], a:1 },
+  { q:'Pencemaran udara boleh menyebabkan...', opts:['Masalah pernafasan','Lebih oksigen','Hutan lebih subur','Air lebih bersih'], a:0 },
+  { q:'Cara menjimatkan air di rumah...', opts:['Biarkan paip terbuka','Baiki paip bocor & guna semula air','Basuh kereta setiap hari','Siram tanaman tengah hari'], a:1 },
+  { q:'Kesan pencemaran plastik di laut...', opts:['Haiwan laut terancam','Ikan lebih gemuk','Air lebih jernih','Tiada kesan'], a:0 },
+  { q:'Apakah maksud 3R?', opts:['Reduce, Reuse, Recycle','Run, Rest, Read','Rain, River, Rock','Red, Rose, Road'], a:0 },
+  { q:'Gas rumah hijau utama ialah...', opts:['Oksigen','Karbon dioksida (CO₂)','Helium','Nitrogen tulen'], a:1 },
+  { q:'Tenaga solar berasal dari...', opts:['Matahari','Arang','Minyak','Gas'], a:0 },
+  { q:'Pembakaran bahan api fosil menghasilkan...', opts:['Udara bersih','Pencemaran & CO₂','Oksigen lebih','Hujan asid baik'], a:1 },
+  { q:'Tindakan kecil untuk bumi...', opts:['Guna beg guna semula','Buang sampah ke sungai','Tebang pokok','Biarkan lampu menyala'], a:0 }
+];
+
+const L5_Q = [
+  { q:'Tong biru biasanya untuk...', opts:['Kertas','Plastik','Organik','Kaca'], a:0 },
+  { q:'Hutan membantu mengurangkan...', opts:['CO₂ di atmosfera','Jumlah hujan','Populasi burung','Oksigen'], a:0 },
+  { q:'Plastik di laut membahayakan...', opts:['Haiwan laut','Awan','Gunung','Bintang'], a:0 },
+  { q:'Tenaga angin adalah contoh...', opts:['Tenaga boleh diperbaharui','Bahan api fosil','Tenaga nuklear','Arang'], a:0 },
+  { q:'Mengasingkan sampah membantu...', opts:['Proses kitar semula','Mencemarkan tanah','Membuang masa','Meningkatkan sampah'], a:0 },
+  { q:'Pemanasan global dikaitkan dengan...', opts:['Peningkatan suhu purata bumi','Musim sejuk lebih panjang','Lebih banyak ais kutub','Kurang taufan'], a:0 },
+  { q:'Sisa organik sesuai untuk...', opts:['Kompos','Tong kaca','Tong kertas','Tong plastik sahaja'], a:0 },
+  { q:'Menutup paip semasa memberus gigi menjimatkan...', opts:['Air','Minyak','Elektrik sahaja','Udara'], a:0 },
+  { q:'Pokok menghasilkan oksigen melalui...', opts:['Fotosintesis','Pembakaran','Penyejatan minyak','Gempa'], a:0 },
+  { q:'Wira bumi yang sebenar ialah...', opts:['Orang yang bertindak setiap hari','Hanya ahli sains','Hanya kerajaan','Robot sahaja'], a:0 }
+];
+
+/* ========== AUDIO ========== */
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+function playTone(freq, dur, type='sine', vol=0.15) {
+  try {
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur + 0.02);
+  } catch(e) {}
+}
+function sfxCorrect() {
+  playTone(523, 0.08); setTimeout(()=>playTone(659, 0.08), 80); setTimeout(()=>playTone(784, 0.12), 160);
+}
+function sfxWrong() { playTone(200, 0.25, 'square', 0.1); }
+function sfxClick() { playTone(600, 0.05, 'sine', 0.08); }
+function sfxWin() {
+  [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.15), i*120));
+}
+
+/* ========== STORAGE ========== */
+function saveState() {
+  localStorage.setItem('ecoquest_state', JSON.stringify(STATE));
+  updateLeaderboard();
+}
+function loadState() {
+  const s = localStorage.getItem('ecoquest_state');
+  if (s) {
+    try {
+      const d = JSON.parse(s);
+      Object.assign(STATE, d);
+    } catch(e) {}
+  }
+}
+function updateLeaderboard() {
+  let lb = JSON.parse(localStorage.getItem('ecoquest_lb') || '[]');
+  if (STATE.name) {
+    const idx = lb.findIndex(x => x.name === STATE.name);
+    const entry = { name: STATE.name, avatar: STATE.avatar, xp: STATE.xp };
+    if (idx >= 0) {
+      if (STATE.xp > lb[idx].xp) lb[idx] = entry;
+    } else {
+      lb.push(entry);
+    }
+    lb.sort((a,b) => b.xp - a.xp);
+    lb = lb.slice(0, 10);
+    localStorage.setItem('ecoquest_lb', JSON.stringify(lb));
+  }
+}
+
+/* ========== UI HELPERS ========== */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + id);
+  if (el) el.classList.add('active');
+  if (id === 'levels') renderLevels();
+  if (id === 'home') rotateFact();
+  sfxClick();
+}
+function renderHUD(elId) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const pct = Math.min(100, (STATE.unlocked - 1) / 5 * 100);
+  el.innerHTML = `
+    <div class="hud-item">${STATE.avatar} <span>${STATE.name || 'Wira'}</span></div>
+    <div class="hud-item">⭐ XP: ${STATE.xp}</div>
+    <div class="progress-wrap" title="Progress misi"><div class="progress-bar" style="width:${pct}%"></div></div>
+  `;
+}
+function checkBadges() {
+  const doneCount = Math.min(5, STATE.unlocked - 1 + (STATE.levelScores[4] > 0 ? 1 : 0));
+  BADGE_DEFS.forEach(b => {
+    if (doneCount >= b.need && !STATE.badges.includes(b.id)) {
+      STATE.badges.push(b.id);
+    }
+  });
+  if (STATE.levelScores[0] > 0 && !STATE.badges.includes('recycle')) STATE.badges.push('recycle');
+  if (STATE.levelScores[1] > 0 && !STATE.badges.includes('forest')) STATE.badges.push('forest');
+  if (STATE.levelScores[2] > 0 && !STATE.badges.includes('ocean')) STATE.badges.push('ocean');
+  if (STATE.unlocked >= 2 && !STATE.badges.includes('beginner')) STATE.badges.push('beginner');
+  if (STATE.levelScores[4] >= 70 && !STATE.badges.includes('champion')) STATE.badges.push('champion');
+}
+function renderBadges(containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = BADGE_DEFS.map(b => {
+    const earned = STATE.badges.includes(b.id);
+    return `<div class="badge ${earned?'earned':''}">${b.icon} ${b.name}</div>`;
+  }).join('');
+}
+
+/* ========== BACKGROUND ========== */
+function initBG() {
+  const bg = document.getElementById('bgAnim');
+  for (let i = 0; i < 6; i++) {
+    const c = document.createElement('div');
+    c.className = 'cloud';
+    const w = 80 + Math.random()*120;
+    c.style.width = w + 'px';
+    c.style.height = (w*0.4) + 'px';
+    c.style.top = (5 + Math.random()*40) + '%';
+    c.style.left = '-20%';
+    c.style.animationDuration = (25 + Math.random()*30) + 's';
+    c.style.animationDelay = (Math.random()*20) + 's';
+    bg.appendChild(c);
+  }
+  const leaves = ['🍃','🍂','🌿','☘️'];
+  for (let i = 0; i < 12; i++) {
+    const l = document.createElement('div');
+    l.className = 'leaf';
+    l.textContent = leaves[i % leaves.length];
+    l.style.left = Math.random()*100 + '%';
+    l.style.animationDuration = (8 + Math.random()*12) + 's';
+    l.style.animationDelay = (Math.random()*10) + 's';
+    bg.appendChild(l);
+  }
+}
+
+/* ========== FACTS ========== */
+let factIdx = 0;
+function rotateFact() {
+  const el = document.getElementById('homeFact');
+  if (el) el.textContent = '💡 ' + FACTS[factIdx % FACTS.length];
+  factIdx++;
+}
+setInterval(rotateFact, 6000);
+
+/* ========== SETUP ========== */
+function initAvatars() {
+  const g = document.getElementById('avatarGrid');
+  g.innerHTML = AVATARS.map((a,i) =>
+    `<div class="avatar-opt ${i===0?'selected':''}" data-a="${a}" onclick="selectAvatar(this)">${a}</div>`
+  ).join('');
+}
+function selectAvatar(el) {
+  document.querySelectorAll('.avatar-opt').forEach(x => x.classList.remove('selected'));
+  el.classList.add('selected');
+  STATE.avatar = el.dataset.a;
+  sfxClick();
+}
+function startGame() {
+  const name = document.getElementById('playerName').value.trim() || 'Wira Alam';
+  STATE.name = name.slice(0,16);
+  if (!STATE.avatar) STATE.avatar = '🌱';
+  saveState();
+  showScreen('levels');
+}
+
+/* ========== LEVELS ========== */
+function renderLevels() {
+  renderHUD('hudLevels');
+  renderBadges('badgeDisplay');
+  const names = [
+    { t:'Hero Kitar Semula', i:'♻️', d:'Asingkan sampah' },
+    { t:'Selamatkan Hutan', i:'🌳', d:'Kuiz hutan' },
+    { t:'Pemburu Pencemaran', i:'🌊', d:'Bersihkan sungai' },
+    { t:'Eco Warrior', i:'⚡', d:'Kuiz pantas' },
+    { t:'Selamatkan Bumi', i:'🌏', d:'Cabaran akhir' }
+  ];
+  const grid = document.getElementById('levelGrid');
+  grid.innerHTML = names.map((n, i) => {
+    const num = i + 1;
+    const locked = num > STATE.unlocked;
+    const done = STATE.levelScores[i] > 0;
+    return `<div class="level-card ${locked?'locked':''} ${done?'done':''}" onclick="${locked?'':'startLevel('+num+')'}">
+      <div class="icon">${locked?'🔒':n.i}</div>
+      <h3>Level ${num}</h3>
+      <p>${n.t}</p>
+      <p>${done ? '⭐ '+STATE.levelScores[i]+' XP' : n.d}</p>
+    </div>`;
+  }).join('');
+}
+function startLevel(n) {
+  STATE.currentLevel = n;
+  if (n===1) startL1();
+  else if (n===2) startL2();
+  else if (n===3) startL3();
+  else if (n===4) startL4();
+  else if (n===5) startL5();
+}
+function quitLevel() {
+  if (l3Timer) clearInterval(l3Timer);
+  if (l4Timer) clearInterval(l4Timer);
+  showScreen('levels');
+}
+function completeLevel(level, score, msg) {
+  STATE.levelScores[level-1] = Math.max(STATE.levelScores[level-1], score);
+  STATE.xp = STATE.levelScores.reduce((a,b)=>a+b, 0);
+  if (STATE.unlocked === level) STATE.unlocked = Math.min(6, level + 1);
+  checkBadges();
+  saveState();
+  document.getElementById('completeTitle').textContent = `Level ${level} Selesai! 🎉`;
+  document.getElementById('completeScore').textContent = score;
+  document.getElementById('completeMsg').textContent = msg || '';
+  fireConfetti();
+  sfxWin();
+  showScreen('complete');
+  if (level === 5 && score >= 70) {
+    setTimeout(() => {
+      document.getElementById('vicXP').textContent = STATE.xp;
+      renderBadges('vicBadges');
+      showScreen('victory');
+      fireConfetti();
+    }, 1500);
+  }
+}
+
+/* ========== LEVEL 1 ========== */
+let l1Items = [];
+let l1Score = 0;
+function startL1() {
+  l1Score = 0;
+  l1Items = [...TRASH_ITEMS].sort(()=>Math.random()-0.5).slice(0, 10);
+  document.getElementById('l1Score').textContent = '0';
+  document.getElementById('l1Left').textContent = l1Items.length;
+  renderHUD('hudL1');
+  const binsEl = document.getElementById('bins');
+  binsEl.innerHTML = BINS.map(b =>
+    `<div class="bin ${b.color}" data-type="${b.type}" ondragover="binDragOver(event)" ondragleave="binDragLeave(event)" ondrop="binDrop(event)">
+      <span style="font-size:1.8rem">${b.emoji}</span>
+      <span class="bin-label">${b.label}</span>
+    </div>`
+  ).join('');
+  renderTrash();
+  showScreen('l1');
+}
+function renderTrash() {
+  const area = document.getElementById('trashArea');
+  area.innerHTML = l1Items.map((t,i) =>
+    `<div class="trash" draggable="true" data-idx="${i}" data-type="${t.type}"
+      ondragstart="trashDragStart(event)" ondragend="trashDragEnd(event)"
+      ontouchstart="touchStart(event)" ontouchmove="touchMove(event)" ontouchend="touchEnd(event)">
+      ${t.emoji}
+    </div>`
+  ).join('');
+}
+let dragType = null, dragIdx = null;
+function trashDragStart(e) {
+  dragType = e.target.dataset.type;
+  dragIdx = +e.target.dataset.idx;
+  e.target.classList.add('dragging');
+  e.dataTransfer.setData('text/plain', dragType);
+  e.dataTransfer.effectAllowed = 'move';
+}
+function trashDragEnd(e) { e.target.classList.remove('dragging'); }
+function binDragOver(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('over');
+}
+function binDragLeave(e) { e.currentTarget.classList.remove('over'); }
+function binDrop(e) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('over');
+  const binType = e.currentTarget.dataset.type;
+  const type = dragType || e.dataTransfer.getData('text/plain');
+  handleSort(type, binType, dragIdx);
+}
+let touchEl = null;
+function touchStart(e) {
+  const t = e.target.closest('.trash');
+  if (!t) return;
+  touchEl = t;
+  dragType = t.dataset.type;
+  dragIdx = +t.dataset.idx;
+  t.classList.add('dragging');
+}
+function touchMove(e) {
+  if (!touchEl) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  const el = document.elementFromPoint(touch.clientX, touch.clientY);
+  document.querySelectorAll('.bin').forEach(b => b.classList.remove('over'));
+  const bin = el && el.closest('.bin');
+  if (bin) bin.classList.add('over');
+}
+function touchEnd(e) {
+  if (!touchEl) return;
+  const touch = e.changedTouches[0];
+  const el = document.elementFromPoint(touch.clientX, touch.clientY);
+  document.querySelectorAll('.bin').forEach(b => b.classList.remove('over'));
+  const bin = el && el.closest('.bin');
+  if (bin) handleSort(dragType, bin.dataset.type, dragIdx);
+  touchEl.classList.remove('dragging');
+  touchEl = null;
+}
+function handleSort(itemType, binType, idx) {
+  if (idx === null || idx === undefined || !l1Items[idx]) return;
+  if (itemType === binType) {
+    l1Score += 10;
+    sfxCorrect();
+    l1Items.splice(idx, 1);
+  } else {
+    sfxWrong();
+    l1Items.splice(idx, 1);
+  }
+  document.getElementById('l1Score').textContent = l1Score;
+  document.getElementById('l1Left').textContent = l1Items.length;
+  dragType = null; dragIdx = null;
+  if (l1Items.length === 0) {
+    completeLevel(1, l1Score, l1Score >= 70 ? 'Hebat! Anda Hero Kitar Semula!' : 'Bagus mengasingkan sampah. Cuba lagi untuk markah lebih tinggi!');
+  } else {
+    renderTrash();
+  }
+}
+
+/* ========== LEVEL 2 ========== */
+let l2Idx = 0, l2Score = 0, l2Answered = false;
+function startL2() {
+  l2Idx = 0; l2Score = 0; l2Answered = false;
+  renderHUD('hudL2');
+  document.getElementById('l2Score').textContent = '0';
+  document.getElementById('l2NextWrap').style.display = 'none';
+  showL2Q();
+  showScreen('l2');
+}
+function showL2Q() {
+  l2Answered = false;
+  const q = L2_Q[l2Idx];
+  document.getElementById('l2Progress').textContent = `Soalan ${l2Idx+1} / 5`;
+  document.getElementById('l2Question').textContent = q.q;
+  document.getElementById('l2Fact').classList.remove('show');
+  document.getElementById('l2NextWrap').style.display = 'none';
+  const opts = document.getElementById('l2Options');
+  opts.innerHTML = q.opts.map((o,i) =>
+    `<button class="opt-btn" onclick="answerL2(${i})">${String.fromCharCode(65+i)}. ${o}</button>`
+  ).join('');
+}
+function answerL2(i) {
+  if (l2Answered) return;
+  l2Answered = true;
+  const q = L2_Q[l2Idx];
+  const btns = document.querySelectorAll('#l2Options .opt-btn');
+  btns.forEach((b,idx) => {
+    b.disabled = true;
+    if (idx === q.a) b.classList.add('correct');
+    else if (idx === i) b.classList.add('wrong');
+  });
+  if (i === q.a) {
+    l2Score += 20;
+    sfxCorrect();
+  } else {
+    sfxWrong();
+  }
+  document.getElementById('l2Score').textContent = l2Score;
+  const fact = document.getElementById('l2Fact');
+  fact.textContent = '💡 ' + q.fact;
+  fact.classList.add('show');
+  document.getElementById('l2NextWrap').style.display = 'flex';
+  document.getElementById('l2NextBtn').textContent = l2Idx < 4 ? 'Seterusnya →' : 'Selesai ✓';
+}
+function l2Next() {
+  l2Idx++;
+  if (l2Idx >= 5) {
+    completeLevel(2, l2Score, 'Anda kini lebih faham kepentingan hutan!');
+  } else {
+    showL2Q();
+  }
+}
+
+/* ========== LEVEL 3 ========== */
+let l3Score = 0, l3Collected = 0, l3Time = 30, l3Timer = null, l3TrashCount = 0;
+const RIVER_TRASH = ['🥤','🍾','🛍️','👟','📦','🧴','🗑️','🥫','📱','🧸'];
+function startL3() {
+  l3Score = 0; l3Collected = 0; l3Time = 30; l3TrashCount = 0;
+  if (l3Timer) clearInterval(l3Timer);
+  document.getElementById('l3Score').textContent = '0';
+  document.getElementById('l3Collected').textContent = '0';
+  document.getElementById('l3Timer').textContent = '30';
+  renderHUD('hudL3');
+  const river = document.getElementById('river');
+  river.innerHTML = '';
+  showScreen('l3');
+  spawnRiverTrash();
+  l3Timer = setInterval(() => {
+    l3Time--;
+    document.getElementById('l3Timer').textContent = l3Time;
+    if (l3Time <= 0) {
+      clearInterval(l3Timer);
+      completeLevel(3, l3Score, `Anda mengutip ${l3Collected} sampah! Sungai lebih bersih.`);
+    } else if (l3Time % 3 === 0) {
+      spawnRiverTrash();
+    }
+  }, 1000);
+}
+function spawnRiverTrash() {
+  const river = document.getElementById('river');
+  if (!river || l3Time <= 0) return;
+  const count = 2 + Math.floor(Math.random()*3);
+  for (let i = 0; i < count; i++) {
+    if (l3TrashCount > 25) break;
+    const item = document.createElement('div');
+    item.className = 'river-item';
+    item.textContent = RIVER_TRASH[Math.floor(Math.random()*RIVER_TRASH.length)];
+    item.style.left = (5 + Math.random()*85) + '%';
+    item.style.top = (10 + Math.random()*70) + '%';
+    item.onclick = function() {
+      if (item.classList.contains('collected')) return;
+      item.classList.add('collected');
+      l3Collected++;
+      l3Score += 15;
+      document.getElementById('l3Score').textContent = l3Score;
+      document.getElementById('l3Collected').textContent = l3Collected;
+      sfxCorrect();
+      setTimeout(() => item.remove(), 400);
+    };
+    river.appendChild(item);
+    l3TrashCount++;
+  }
+}
+
+/* ========== LEVEL 4 ========== */
+let l4Idx = 0, l4Score = 0, l4Time = 60, l4Timer = null, l4Answered = false;
+function startL4() {
+  l4Idx = 0; l4Score = 0; l4Time = 60; l4Answered = false;
+  if (l4Timer) clearInterval(l4Timer);
+  document.getElementById('l4Score').textContent = '0';
+  document.getElementById('l4Timer').textContent = '60';
+  document.getElementById('l4NextWrap').style.display = 'none';
+  renderHUD('hudL4');
+  showL4Q();
+  showScreen('l4');
+  l4Timer = setInterval(() => {
+    l4Time--;
+    document.getElementById('l4Timer').textContent = l4Time;
+    if (l4Time <= 0) {
+      clearInterval(l4Timer);
+      completeLevel(4, l4Score, 'Masa tamat! Anda seorang Eco Warrior!');
+    }
+  }, 1000);
+}
+function showL4Q() {
+  l4Answered = false;
+  const q = L4_Q[l4Idx];
+  document.getElementById('l4Progress').textContent = `Soalan ${l4Idx+1} / 10`;
+  document.getElementById('l4Question').textContent = q.q;
+  document.getElementById('l4Fact').classList.remove('show');
+  document.getElementById('l4NextWrap').style.display = 'none';
+  document.getElementById('l4Options').innerHTML = q.opts.map((o,i) =>
+    `<button class="opt-btn" onclick="answerL4(${i})">${String.fromCharCode(65+i)}. ${o}</button>`
+  ).join('');
+}
+function answerL4(i) {
+  if (l4Answered || l4Time <= 0) return;
+  l4Answered = true;
+  const q = L4_Q[l4Idx];
+  const btns = document.querySelectorAll('#l4Options .opt-btn');
+  btns.forEach((b,idx) => {
+    b.disabled = true;
+    if (idx === q.a) b.classList.add('correct');
+    else if (idx === i) b.classList.add('wrong');
+  });
+  if (i === q.a) {
+    l4Score += 10;
+    sfxCorrect();
+  } else {
+    sfxWrong();
+    const fact = document.getElementById('l4Fact');
+    fact.textContent = '💡 Jawapan betul: ' + q.opts[q.a];
+    fact.classList.add('show');
+  }
+  document.getElementById('l4Score').textContent = l4Score;
+  document.getElementById('l4NextWrap').style.display = 'flex';
+  document.getElementById('l4NextBtn').textContent = l4Idx < 9 ? 'Seterusnya →' : 'Selesai ✓';
+}
+function l4Next() {
+  l4Idx++;
+  if (l4Idx >= 10) {
+    clearInterval(l4Timer);
+    completeLevel(4, l4Score, 'Cabaran Eco Warrior selesai!');
+  } else {
+    showL4Q();
+  }
+}
+
+/* ========== LEVEL 5 ========== */
+let l5Idx = 0, l5Score = 0, l5Answered = false;
+function startL5() {
+  l5Idx = 0; l5Score = 0; l5Answered = false;
+  document.getElementById('l5Score').textContent = '0';
+  document.getElementById('l5Max').textContent = '100';
+  document.getElementById('l5NextWrap').style.display = 'none';
+  renderHUD('hudL5');
+  showL5Q();
+  showScreen('l5');
+}
+function showL5Q() {
+  l5Answered = false;
+  const q = L5_Q[l5Idx];
+  document.getElementById('l5Progress').textContent = `Soalan ${l5Idx+1} / 10`;
+  document.getElementById('l5Question').textContent = q.q;
+  document.getElementById('l5Fact').classList.remove('show');
+  document.getElementById('l5NextWrap').style.display = 'none';
+  document.getElementById('l5Options').innerHTML = q.opts.map((o,i) =>
+    `<button class="opt-btn" onclick="answerL5(${i})">${String.fromCharCode(65+i)}. ${o}</button>`
+  ).join('');
+}
+function answerL5(i) {
+  if (l5Answered) return;
+  l5Answered = true;
+  const q = L5_Q[l5Idx];
+  const btns = document.querySelectorAll('#l5Options .opt-btn');
+  btns.forEach((b,idx) => {
+    b.disabled = true;
+    if (idx === q.a) b.classList.add('correct');
+    else if (idx === i) b.classList.add('wrong');
+  });
+  if (i === q.a) {
+    l5Score += 10;
+    sfxCorrect();
+  } else {
+    sfxWrong();
+    const fact = document.getElementById('l5Fact');
+    fact.textContent = '💡 Jawapan betul: ' + q.opts[q.a];
+    fact.classList.add('show');
+  }
+  document.getElementById('l5Score').textContent = l5Score;
+  document.getElementById('l5NextWrap').style.display = 'flex';
+  document.getElementById('l5NextBtn').textContent = l5Idx < 9 ? 'Seterusnya →' : 'Lihat Keputusan ✓';
+}
+function l5Next() {
+  l5Idx++;
+  if (l5Idx >= 10) {
+    const pct = l5Score;
+    if (pct >= 70) {
+      completeLevel(5, l5Score, 'Anda berjaya dengan ' + pct + '%! Bumi diselamatkan!');
+    } else {
+      completeLevel(5, l5Score, 'Anda mendapat ' + pct + '%. Minimal 70% diperlukan. Cuba lagi!');
+      STATE.unlocked = 5;
+      saveState();
+    }
+  } else {
+    showL5Q();
+  }
+}
+
+/* ========== MODALS ========== */
+function openHowTo() {
+  document.getElementById('howModal').classList.add('show');
+  sfxClick();
+}
+function closeHowTo() {
+  document.getElementById('howModal').classList.remove('show');
+}
+function showLeaderboard() {
+  const lb = JSON.parse(localStorage.getItem('ecoquest_lb') || '[]');
+  const list = document.getElementById('lbList');
+  if (lb.length === 0) {
+    list.innerHTML = '<li style="justify-content:center;">Belum ada rekod. Main sekarang!</li>';
+  } else {
+    list.innerHTML = lb.map((e,i) =>
+      `<li><span><span class="rank">#${i+1}</span> ${e.avatar} ${e.name}</span><span>⭐ ${e.xp}</span></li>`
+    ).join('');
+  }
+  document.getElementById('lbModal').classList.add('show');
+  sfxClick();
+}
+function closeLB() {
+  document.getElementById('lbModal').classList.remove('show');
+}
+function restartGame() {
+  STATE.xp = 0;
+  STATE.levelScores = [0,0,0,0,0];
+  STATE.unlocked = 1;
+  STATE.badges = [];
+  saveState();
+  showScreen('levels');
+}
+
+/* ========== CONFETTI ========== */
+function fireConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = [];
+  const colors = ['#2ecc71','#3498db','#f1c40f','#e74c3c','#9b59b6','#fff'];
+  for (let i = 0; i < 120; i++) {
+    pieces.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height - canvas.height,
+      w: 6+Math.random()*8,
+      h: 6+Math.random()*8,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      vy: 2+Math.random()*4,
+      vx: -2+Math.random()*4,
+      rot: Math.random()*360,
+      vr: -5+Math.random()*10
+    });
+  }
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 100) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+/* ========== INIT ========== */
+loadState();
+initBG();
+initAvatars();
+rotateFact();
+if (STATE.name) {
+  document.getElementById('playerName').value = STATE.name;
+}
+</script>
+</body>
+</html>
